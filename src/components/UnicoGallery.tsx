@@ -104,7 +104,7 @@ const GalleryCarousel: React.FC<GalleryCarouselProps> = ({
                     src={image.src}
                     alt={image.alt}
                     loading="lazy"
-                    className={`w-full lg:w-1/3 rounded-2xl aspect-video`}
+                    className={`w-full lg:w-1/3 rounded-2xl aspect-video object-cover`}
                   />
                 ))}
               </motion.div>
