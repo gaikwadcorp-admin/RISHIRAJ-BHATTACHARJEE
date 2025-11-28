@@ -55,19 +55,20 @@ const GalleryCarousel: React.FC<GalleryCarouselProps> = ({
   );
 
   // ✅ Max navigation index
+  const totalSlides = Math.ceil(images.length / itemsPerSlide);
   const maxIndex = Math.max(0, images.length - itemsPerSlide);
 
   const handleNext = () => {
-    if (currentIndex < maxIndex) {
-      setDirection(1); // moving forward
-      setCurrentIndex((prev) => prev + 1);
+    if (currentIndex + itemsPerSlide < images.length) {
+      setDirection(1);
+      setCurrentIndex((prev) => prev + itemsPerSlide);
     }
   };
 
   const handlePrev = () => {
-    if (currentIndex > 0) {
-      setDirection(-1); // moving backward
-      setCurrentIndex((prev) => prev - 1);
+    if (currentIndex >= itemsPerSlide) {
+      setDirection(-1);
+      setCurrentIndex((prev) => prev - itemsPerSlide);
     }
   };
 
@@ -96,17 +97,33 @@ const GalleryCarousel: React.FC<GalleryCarouselProps> = ({
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="flex items-center justify-center gap-4"
+                className="flex items-stretch justify-center gap-4"
               >
-                {currentImages.map((image, idx) => (
-                  <img
-                    key={`${currentIndex}-${idx}`}
-                    src={image.src}
-                    alt={image.alt}
-                    loading="lazy"
-                    className={`w-full lg:w-1/3 rounded-2xl aspect-video object-cover`}
-                  />
-                ))}
+                {currentImages.map((image, idx) => {
+                  const isSpecialImage = [
+                    "UNICO Gallery Assets/INT/5.webp",
+                    "UNICO Gallery Assets/INT/6.webp",
+                    "UNICO Gallery Assets/INT/8.webp",
+                  ].includes(image.src);
+
+                  return (
+                    <div
+                      key={`${currentIndex}-${idx}`}
+                      className={`w-full lg:w-1/3 aspect-video rounded-2xl overflow-hidden`}
+                    >
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        loading="lazy"
+                        className={
+                          isSpecialImage
+                            ? "object-contain w-full h-full"
+                            : "object-cover w-full h-full"
+                        }
+                      />
+                    </div>
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
           </div>
