@@ -55,7 +55,6 @@ const GalleryCarousel: React.FC<GalleryCarouselProps> = ({
   );
 
   // ✅ Max navigation index
-  const totalSlides = Math.ceil(images.length / itemsPerSlide);
   const maxIndex = Math.max(0, images.length - itemsPerSlide);
 
   const handleNext = () => {
