@@ -1,7 +1,7 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ImageController from "@/components/ImageController";
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 
 const projectImages = {
   shivtirth: ["SHIVTIRTH/Shiv-1.png", "SHIVTIRTH/Shiv-2.png"],
@@ -132,8 +132,8 @@ const Projects = () => {
     }));
   };
 
-  //Functions
-  const handleBrochureAction = () => {
+  // Functions wrapped in useCallback to prevent re-creation on every render
+  const handleBrochureAction = useCallback(() => {
     // Download the PDF
     const downloadLink = document.createElement("a");
     downloadLink.href = "/pdfs/brochure.pdf";
@@ -144,9 +144,9 @@ const Projects = () => {
 
     // Open in new tab
     window.open("/pdfs/brochure.pdf", "_blank");
-  };
+  }, []);
 
-  const handleSitePLanAction = () => {
+  const handleSitePLanAction = useCallback(() => {
     // Download the PDF
     const downloadLink = document.createElement("a");
     downloadLink.href = "/pdfs/siteplan.pdf";
@@ -157,7 +157,7 @@ const Projects = () => {
 
     // Open in new tab
     window.open("/pdfs/siteplan.pdf", "_blank");
-  };
+  }, []);
 
   return (
     <div className="relative bg-gradient-to-r from-[#24343B] to-[#17262A]">
@@ -338,9 +338,9 @@ const Projects = () => {
   );
 };
 
-export default Projects;
+export default memo(Projects);
 
-const CompletedProjects = ({
+const CompletedProjects = memo(({
   current,
   setCurrent,
   images,
@@ -486,4 +486,4 @@ const CompletedProjects = ({
       </div>
     </div>
   );
-};
+});

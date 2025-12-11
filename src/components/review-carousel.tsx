@@ -1,4 +1,4 @@
-import { useState, useRef, useId, useEffect } from "react";
+import { memo, useState, useRef, useId, useEffect } from "react";
 
 interface SlideData {
   review: string;
@@ -23,7 +23,7 @@ interface SlideProps {
   handleSlideClick: (index: number) => void;
 }
 
-const Slide = ({ card, index, current, handleSlideClick }: SlideProps) => {
+const Slide = memo(({ card, index, current, handleSlideClick }: SlideProps) => {
   const slideRef = useRef<HTMLLIElement>(null);
   const xRef = useRef(0);
   const yRef = useRef(0);
@@ -120,7 +120,7 @@ const Slide = ({ card, index, current, handleSlideClick }: SlideProps) => {
       </li>
     </div>
   );
-};
+});
 
 interface CarouselControlProps {
   type: string;
@@ -128,7 +128,7 @@ interface CarouselControlProps {
   handleClick: () => void;
 }
 
-const CarouselControl = ({
+const CarouselControl = memo(({
   type,
   title,
   handleClick,
@@ -144,7 +144,7 @@ const CarouselControl = ({
        <img loading="lazy" src="/icons/comp-proj-right-arrow.png" alt="" />
     </button>
   );
-};
+});
 
 interface CarouselProps {
   slides: SlideData[];

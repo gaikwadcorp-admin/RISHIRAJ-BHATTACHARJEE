@@ -1,4 +1,4 @@
-import { useState, useRef, useId, useEffect } from "react";
+import { memo, useState, useRef, useId, useEffect } from "react";
 
 interface SlideData {
   video: string;
@@ -14,7 +14,7 @@ interface SlideProps {
   videoPlaybackEnabled: boolean;
 }
 
-const Slide = ({
+const Slide = memo(({
   card,
   index,
   current,
@@ -123,7 +123,7 @@ const Slide = ({
       </li>
     </div>
   );
-};
+});
 
 interface CarouselControlProps {
   type: string;
@@ -131,7 +131,7 @@ interface CarouselControlProps {
   handleClick: () => void;
 }
 
-const CarouselControl = ({
+const CarouselControl = memo(({
   type,
   title,
   handleClick,
@@ -152,7 +152,7 @@ const CarouselControl = ({
       />
     </button>
   );
-};
+});
 
 interface CarouselProps {
   slides: SlideData[];

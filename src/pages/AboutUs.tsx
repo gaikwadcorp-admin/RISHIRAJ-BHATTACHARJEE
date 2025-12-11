@@ -1,29 +1,36 @@
-import Footer from "@/components/Footer";
+import { lazy, Suspense } from "react";
 import Hero from "./AboutUs/Hero";
-import OurCoreValues from "./AboutUs/OurCoreValues";
-import AboutUs from "./Home/AboutUs";
-import MeetTheTeam from "./Home/MeetTheTeam";
-import OurPartners from "./AboutUs/OurPartners";
+
+// Lazy load below-the-fold components
+const AboutUs = lazy(() => import("./Home/AboutUs"));
+const MeetTheTeam = lazy(() => import("./Home/MeetTheTeam"));
+const OurCoreValues = lazy(() => import("./AboutUs/OurCoreValues"));
+const OurPartners = lazy(() => import("./AboutUs/OurPartners"));
+const Footer = lazy(() => import("@/components/Footer"));
+
 const AboutUsPage = () => {
   return (
     <div>
       {/* Hero */}
       <Hero />
 
-      {/* About Us */}
-      <AboutUs />
+      {/* Below-the-fold components - lazy loaded */}
+      <Suspense fallback={<div className="min-h-[200px]" />}>
+        {/* About Us */}
+        <AboutUs />
 
-      {/* Meet The Team */}
-      <MeetTheTeam />
+        {/* Meet The Team */}
+        <MeetTheTeam />
 
-      {/* Our Core Values */}
-      <OurCoreValues />
+        {/* Our Core Values */}
+        <OurCoreValues />
 
-      {/* Our partners */}
-      <OurPartners />
+        {/* Our partners */}
+        <OurPartners />
 
-      {/* Footer */}
-      <Footer />
+        {/* Footer */}
+        <Footer />
+      </Suspense>
     </div>
   );
 };

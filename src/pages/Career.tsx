@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { XIcon } from "lucide-react";
-import { useEffect, useState, useRef, type FormEvent } from "react";
+import { memo, useCallback, useEffect, useState, useRef, type FormEvent } from "react";
 
 const facilities = [
   {
@@ -179,25 +179,25 @@ const Career = () => {
     };
   }, []);
 
-  const handleUnmute = () => {
+  const handleUnmute = useCallback(() => {
     const videoElement = videoRef.current;
     if (videoElement) {
       videoElement.muted = false;
       setIsVideoMuted(false);
       console.log("Video unmuted by user");
     }
-  };
+  }, []);
 
-  const toggleModal = (positionTitle?: string) => {
+  const toggleModal = useCallback((positionTitle?: string) => {
     if (positionTitle) {
       setSelectedPosition(positionTitle);
       setIsModalOpen(true);
     } else {
       setIsModalOpen(!isModalOpen);
     }
-  };
+  }, []);
 
-  const resetForm = () => {
+  const resetForm = useCallback(() => {
     setQualification("");
     setExperience("");
     setFileText("No file chosen");
@@ -205,15 +205,15 @@ const Career = () => {
     setHasRealEstateExp(false);
     setAvailableOnsite(false);
     setSelectedPosition(null);
-  };
+  }, []);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
     setCvFile(file);
     setFileText(file ? file.name : "No file chosen");
-  };
+  }, []);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = useCallback(async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
@@ -265,7 +265,7 @@ const Career = () => {
     } finally {
       setIsSubmitting(false);
     }
-  };
+  }, [qualification, experience, selectedPosition, cvFile, hasRealEstateExp, availableOnsite, resetForm]);
 
   return (
     <>
@@ -630,4 +630,4 @@ const Career = () => {
   );
 };
 
-export default Career;
+export default memo(Career);

@@ -1,12 +1,15 @@
-import Blogs from "@/components/Blogs";
-import Footer from "@/components/Footer";
+import { lazy, Suspense } from "react";
 import LiveCompletedProjects from "./Home/LiveCompletedProjects";
 import Amenities from "./Home/Amenities";
 import AboutUs from "./Home/AboutUs";
-import MeetTheTeam from "./Home/MeetTheTeam";
-import Reviews from "./Home/Reviews";
-import InstagramHilight from "./Home/InstagramHilight";
 import Hero from "./Home/Hero";
+
+// Lazy load below-the-fold components for better initial load performance
+const MeetTheTeam = lazy(() => import("./Home/MeetTheTeam"));
+const Reviews = lazy(() => import("./Home/Reviews"));
+const InstagramHilight = lazy(() => import("./Home/InstagramHilight"));
+const Blogs = lazy(() => import("@/components/Blogs"));
+const Footer = lazy(() => import("@/components/Footer"));
 
 const Home = () => {
   return (
@@ -23,20 +26,23 @@ const Home = () => {
       {/* About Us */}
       <AboutUs/>
 
-      {/* Meet The Team */}
-      <MeetTheTeam/>
+      {/* Below-the-fold components - lazy loaded */}
+      <Suspense fallback={<div className="min-h-[200px]" />}>
+        {/* Meet The Team */}
+        <MeetTheTeam/>
 
-      {/* Reviews */}
-      <Reviews/>
+        {/* Reviews */}
+        <Reviews/>
 
-      {/* Instagram Highlight */}
-      <InstagramHilight/>
+        {/* Instagram Highlight */}
+        <InstagramHilight/>
 
-      {/* Blogs */}
-      <Blogs />
+        {/* Blogs */}
+        <Blogs />
 
-      {/* Footer */}
-      <Footer />
+        {/* Footer */}
+        <Footer />
+      </Suspense>
     </div>
   );
 };
