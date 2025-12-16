@@ -1,0 +1,33 @@
+# robots.txt for Gaikwad Corp
+# Optimized for AI crawlers (ChatGPT, Gemini, Perplexity, Claude, etc.)
+
+User-agent: *
+Allow: /
+
+# AI Crawlers - Explicitly allow
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# Sitemap location
+Sitemap: https://gaikwad.com/sitemap.xml
+
+# Crawl delay (optional - helps prevent server overload)
+Crawl-delay: 1

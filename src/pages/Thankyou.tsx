@@ -4,6 +4,16 @@ import Header from "../components/Header";
 import { useEffect } from "react";
 
 const Thankyou = () => {
+
+  useEffect(() => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "google_ads_conversion",
+      conversion_id: "AW-17770513038",
+      conversion_label: "nvfICPzhic8bEI6F0plC",
+    });
+  }, []);
+
   useEffect(() => {
     const fileType = localStorage.getItem("downloadFile");
     localStorage.removeItem("downloadFile");

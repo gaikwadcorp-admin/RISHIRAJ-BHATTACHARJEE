@@ -22,6 +22,9 @@ export default defineConfig({
       threshold: 1024,
     }),
   ],
+  server: {
+    host: true, // Listen on all local IPs (0.0.0.0)
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

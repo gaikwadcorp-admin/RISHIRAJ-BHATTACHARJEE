@@ -9,6 +9,14 @@ import {
 } from "@/components/ui/select";
 import { XIcon } from "lucide-react";
 import { memo, useCallback, useEffect, useState, useRef, type FormEvent } from "react";
+import GEOWrapper from "@/components/GEOWrapper";
+import FAQSection from "@/components/geo/FAQSection";
+import { 
+  generateOrganizationSchema,
+  generateBreadcrumbSchema,
+  generateFAQSchema
+} from "@/utils/structured-data";
+import { FAQ_DATA, PAGE_META } from "@/config/geo-config";
 
 const facilities = [
   {
@@ -107,6 +115,27 @@ const Career = () => {
   const [countdown, setCountdown] = useState(5);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Update page title and meta description
+  useEffect(() => {
+    document.title = PAGE_META.career.title;
+    
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.setAttribute('content', PAGE_META.career.description);
+    
+    let metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (!metaKeywords) {
+      metaKeywords = document.createElement('meta');
+      metaKeywords.setAttribute('name', 'keywords');
+      document.head.appendChild(metaKeywords);
+    }
+    metaKeywords.setAttribute('content', PAGE_META.career.keywords);
+  }, []);
 
   useEffect(() => {
     let timer: NodeJS.Timeout | null = null;
@@ -267,8 +296,19 @@ const Career = () => {
     }
   }, [qualification, experience, selectedPosition, cvFile, hasRealEstateExp, availableOnsite, resetForm]);
 
+  // Generate structured data
+  const structuredData = [
+    generateOrganizationSchema(),
+    generateBreadcrumbSchema([
+      { name: "Home", url: "https://gaikwad.com/" },
+      { name: "Career", url: "https://gaikwad.com/career" }
+    ]),
+    generateFAQSchema('career')
+  ];
+
   return (
-    <>
+    <GEOWrapper structuredData={structuredData}>
+      <>
       {/* Hero */}
       <div className="career-hero-section relative text-white h-screen p-6 flex flex-col items-center justify-between overflow-hidden">
         {/* Video Background with Overlay */}
@@ -624,9 +664,16 @@ const Career = () => {
         </div>
       </div>
 
+      {/* FAQ Section - Optimized for AI */}
+      <FAQSection 
+        faqs={FAQ_DATA.career}
+        title="Frequently Asked Questions About Careers at Gaikwad Corp"
+      />
+
       {/* Footer */}
       <Footer />
     </>
+    </GEOWrapper>
   );
 };
 

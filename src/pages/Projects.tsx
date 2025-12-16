@@ -1,7 +1,17 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ImageController from "@/components/ImageController";
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useState, useEffect } from "react";
+import GEOWrapper from "@/components/GEOWrapper";
+import FAQSection from "@/components/geo/FAQSection";
+import { 
+  generateOrganizationSchema,
+  generateLocalBusinessSchema,
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateProductSchema
+} from "@/utils/structured-data";
+import { FAQ_DATA, PAGE_META } from "@/config/geo-config";
 
 const projectImages = {
   shivtirth: ["SHIVTIRTH/Shiv-1.png", "SHIVTIRTH/Shiv-2.png"],
@@ -124,6 +134,27 @@ const Projects = () => {
     gaikwadMiro: 0,
   });
 
+  // Update page title and meta description
+  useEffect(() => {
+    document.title = PAGE_META.projects.title;
+    
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.setAttribute('content', PAGE_META.projects.description);
+    
+    let metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (!metaKeywords) {
+      metaKeywords = document.createElement('meta');
+      metaKeywords.setAttribute('name', 'keywords');
+      document.head.appendChild(metaKeywords);
+    }
+    metaKeywords.setAttribute('content', PAGE_META.projects.keywords);
+  }, []);
+
   // Function to update individual project image state
   const updateProjectImageState = (projectKey: string, index: number) => {
     setProjectImageStates((prev) => ({
@@ -159,8 +190,20 @@ const Projects = () => {
     window.open("/pdfs/siteplan.pdf", "_blank");
   }, []);
 
+  // Generate structured data
+  const structuredData = [
+    generateOrganizationSchema(),
+    generateLocalBusinessSchema(),
+    generateBreadcrumbSchema([
+      { name: "Home", url: "https://gaikwad.com/" },
+      { name: "Projects", url: "https://gaikwad.com/projects" }
+    ]),
+    generateFAQSchema('projects')
+  ];
+
   return (
-    <div className="relative bg-gradient-to-r from-[#24343B] to-[#17262A]">
+    <GEOWrapper structuredData={structuredData}>
+      <div className="relative bg-gradient-to-r from-[#24343B] to-[#17262A]">
       {/* Background Pattern Layer - Extreme Back */}
       <div className="absolute inset-0 bg-[url('/gray-pattern.png')] bg-[length:1300px_750px] bg-center bg-repeat opacity-20"></div>
 
@@ -331,10 +374,18 @@ const Projects = () => {
           </div>
         </div>
 
+        {/* FAQ Section - Optimized for AI */}
+        <FAQSection 
+          faqs={FAQ_DATA.projects}
+          title="Frequently Asked Questions About Our Projects"
+          className="bg-transparent text-white"
+        />
+
         {/* Footer */}
         <Footer />
       </div>
     </div>
+    </GEOWrapper>
   );
 };
 
