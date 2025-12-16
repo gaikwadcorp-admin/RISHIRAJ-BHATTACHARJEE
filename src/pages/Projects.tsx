@@ -9,7 +9,6 @@ import {
   generateLocalBusinessSchema,
   generateBreadcrumbSchema,
   generateFAQSchema,
-  generateProductSchema
 } from "@/utils/structured-data";
 import { FAQ_DATA, PAGE_META } from "@/config/geo-config";
 
