@@ -117,7 +117,7 @@ const Hero = () => {
               // Hero is in view, resume video if it was paused and it's the video slide
               const current = slides[currentSlide];
               const isCurrentVideo = isVideo(current.mobile) || isVideo(current.desktop);
-              
+
               if (isCurrentVideo && videoElement.paused) {
                 videoElement.play().catch(err => console.log("Play failed:", err));
                 console.log("Video resumed - hero section back in view");
@@ -167,14 +167,13 @@ const Hero = () => {
         <video
           key={`video-${src}-${isCurrentSlide}`} // Force re-render when slide changes
           ref={isMobile ? mobileVideoRef : desktopVideoRef}
-          className={`absolute inset-0 w-full h-full object-cover ${
-            isMobile ? "lg:hidden" : "hidden lg:block"
-          }`}
+          className={`absolute inset-0 w-full h-full object-cover ${isMobile ? "lg:hidden" : "hidden lg:block"
+            }`}
           autoPlay={isCurrentSlide}
           loop={false}
           muted={true} // Always start muted for autoplay, we'll unmute programmatically
           playsInline
-          preload="auto"
+          preload="metadata" // Changed from 'auto' to reduce initial bandwidth
           onEnded={handleVideoEnded}
           disablePictureInPicture
           controlsList="nodownload nofullscreen noremoteplayback"
@@ -191,9 +190,8 @@ const Hero = () => {
     } else {
       return (
         <div
-          className={`absolute inset-0 bg-cover bg-center ${
-            isMobile ? "lg:hidden" : "hidden lg:block"
-          }`}
+          className={`absolute inset-0 bg-cover bg-center ${isMobile ? "lg:hidden" : "hidden lg:block"
+            }`}
           style={{ backgroundImage: `url(${src})` }}
         />
       );
@@ -206,11 +204,10 @@ const Hero = () => {
       {slides.map((slide, index) => (
         <div
           key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            currentSlide === index
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${currentSlide === index
               ? "opacity-100 z-10"
               : "opacity-0 z-0"
-          }`}
+            }`}
         >
           {/* Mobile Background - Image or Video */}
           {renderSlideContent(slide.mobile, true, currentSlide === index)}

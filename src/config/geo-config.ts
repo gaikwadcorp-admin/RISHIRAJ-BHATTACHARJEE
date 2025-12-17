@@ -8,7 +8,8 @@
 export const COMPANY_INFO = {
   name: "Gaikwad Corp",
   legalName: "Gaikwad Corporation",
-  description: "Gaikwad Corp is a premier real estate development company specializing in residential and commercial properties. With a commitment to quality construction, innovative design, and customer satisfaction, we create spaces that enhance lifestyles and build communities.",
+  description: "Gaikwad Corp is a trusted real estate development company with a strong presence in residential and commercial real estate. With a legacy built on quality construction, thoughtful planning, and timely execution, we have consistently delivered spaces that enhance everyday living and long-term value.",
+  description2: "Driven by a customer-first approach and deep market understanding, Gaikwad Corp focuses on creating well-designed homes and commercial developments that blend functionality, aesthetics, and sustainability. Our commitment to transparency and excellence has helped us build lasting relationships with homeowners, investors, and partners alike.",
   foundingYear: "2010", // Update with actual year
   website: "https://gaikwad.com",
   logo: "https://gaikwad.com/logo.png",
@@ -41,14 +42,14 @@ export const COMPANY_INFO = {
     yearsInBusiness: 14, // Update based on founding year
     totalUnitsDelivered: 500, // Update with actual number
     squareFeetDeveloped: "1,000,000+", // Update with actual number
-    happyFamilies: 500 // Update with actual number
+    happyFamilies: 500, // Update with actual number
+    squareFeetConstructed: "6L+",
+    squareFeetUnderConstruction: "2M+"
   },
   
   // Authoritative Citations
   certifications: [
     "RERA Registered",
-    "ISO Certified",
-    // Add more certifications
   ],
   
   awards: [
@@ -70,9 +71,6 @@ export const COMPANY_INFO = {
   services: [
     "Residential Real Estate Development",
     "Commercial Real Estate Development",
-    "Property Management",
-    "Construction Services",
-    "Real Estate Consulting"
   ]
 };
 
@@ -120,25 +118,25 @@ export const PROJECTS = {
 export const FAQ_DATA = {
   home: [
     {
-      question: "What does Gaikwad Corp specialize in?",
-      answer: "Gaikwad Corp specializes in residential and commercial real estate development in Pune, Maharashtra. We focus on creating quality living spaces with modern amenities, innovative designs, and excellent connectivity. Our projects range from affordable housing to premium residential complexes."
-    },
-    {
-      question: "Where is Gaikwad Corp located?",
-      answer: "Gaikwad Corp is headquartered in Pune, Maharashtra, India. We primarily develop properties in Pune and surrounding areas, focusing on locations with excellent infrastructure and connectivity."
-    },
-    {
-      question: "How many projects has Gaikwad Corp completed?",
-      answer: `Gaikwad Corp has successfully completed ${COMPANY_INFO.statistics.projectsCompleted} projects and currently has ${COMPANY_INFO.statistics.ongoingProjects} ongoing projects. We have delivered over ${COMPANY_INFO.statistics.totalUnitsDelivered} units to happy families.`
+      question: "Is Gaikwad Corp RERA registered?",
+      answer: "Yes, Gaikwad Corp is registered under RERA (Real Estate Regulatory Authority). This ensures full compliance with regulatory guidelines and offers transparency, accountability, and protection for homebuyers."
     },
     {
       question: "What makes Gaikwad Corp different from other developers?",
-      answer: "Gaikwad Corp stands out for our commitment to quality construction, timely delivery, and customer satisfaction. We focus on innovative design, sustainable development practices, and transparency in all our dealings. Our projects feature modern amenities and are strategically located for excellent connectivity."
+      answer: "Gaikwad Corp stands out through its strong focus on quality construction, timely delivery, and customer satisfaction. We emphasize thoughtful design, sustainable development practices, transparent dealings, and strategically located projects that offer long-term value."
     },
     {
-      question: "Is Gaikwad Corp RERA registered?",
-      answer: "Yes, Gaikwad Corp is RERA (Real Estate Regulatory Authority) registered, ensuring compliance with all regulatory requirements and providing transparency and protection to our customers."
-    }
+      question: "How many projects has Gaikwad Corp completed?",
+      answer: "Gaikwad Corp has successfully completed 4 projects and has multiple ongoing developments. Over 500 families have trusted us with their homes, reflecting our commitment to reliability and quality."
+    },
+    {
+      question: "Where is Gaikwad Corp located?",
+      answer: "Gaikwad Corp is headquartered in Pune, Maharashtra, India with site offices currently in Ravet and Punawale. Our projects are primarily located across Pune and nearby growth corridors, chosen for strong infrastructure, connectivity, and future development potential."
+    },
+    {
+      question: "What does Gaikwad Corp specialize in?",
+      answer: "Gaikwad Corp specializes in residential and commercial real estate development. Our portfolio includes affordable, mid-segment, and premium residential projects, along with well-planned commercial developments that combine modern amenities with smart design."
+    },
   ],
   
   aboutUs: [
