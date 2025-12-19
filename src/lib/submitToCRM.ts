@@ -91,10 +91,8 @@ export const handleSubmitWithCRM = async (
   });
 
   if (success) {
-    // Just store file type for Thankyou page
+    // Store file type for Thankyou page
     localStorage.setItem("downloadFile", fileType);
-
-    // Redirect to Thankyou page which handles the download
-    window.location.href = "/thankyou";
+    // Navigation is now handled by the calling component with a delay for GTM
   }
 };
