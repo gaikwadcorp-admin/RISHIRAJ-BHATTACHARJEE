@@ -13,17 +13,24 @@ const Description = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (
+  const handleSubmit = async (
     formData: { name: string; mobile: string; email: string },
     fileType: "brochure" | "siteplan"
   ) => {
     setLoading(true);
-    handleSubmitWithCRM(formData, fileType);
 
-    // Wait 3 seconds for GTM to fire before navigating
-    setTimeout(() => {
-      navigate("/thankyou");
-    }, 3000);
+    try {
+      await handleSubmitWithCRM(formData, fileType);
+
+      // Wait 3 seconds for GTM to fire before navigating
+      setTimeout(() => {
+        setLoading(false);
+        navigate("/thankyou");
+      }, 3000);
+    } catch (error) {
+      console.error("Submit error:", error);
+      setLoading(false);
+    }
   };
 
   const checkboxLabel = (

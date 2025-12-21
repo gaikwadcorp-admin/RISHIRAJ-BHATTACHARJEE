@@ -15,7 +15,7 @@ interface DownloadFormDialogProps {
   fileType?: string;
 }
 
-export const DownloadFormDialog: React.FC<DownloadFormDialogProps> = ({
+export const  DownloadFormDialog: React.FC<DownloadFormDialogProps> = ({
   triggerText,
   dialogTitle,
   onSubmit,
@@ -101,7 +101,7 @@ export const DownloadFormDialog: React.FC<DownloadFormDialogProps> = ({
             <CheckBoxLabel>{checkboxLabel}</CheckBoxLabel>
           </CheckBox>
           <button
-            className="bg-[#E74238] w-fit mx-auto text-white px-4 py-2 text-nowrap rounded-md mt-8"
+            className="bg-[#E74238] w-fit mx-auto text-white px-4 py-2 text-nowrap rounded-md mt-8 cursor-pointer"
             onClick={handleSubmit}
           >
             Submit

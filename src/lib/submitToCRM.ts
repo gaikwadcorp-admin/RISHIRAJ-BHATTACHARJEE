@@ -63,18 +63,35 @@ export const submitToCRM = async (
       }
     );
 
-    console.log(res)
+    console.log("CRM Response:", res.data);
 
     if (res.data?.status === "success") {
-      toast.success("✅ Downloaded successfully!");
+      toast.success("Your download will start shortly!");
       return true;
     } else {
-      toast.error("❌ Failed: " + res.data?.message || "Unknown error");
+      // Priority: data.status contains the detailed error (e.g., "Mobile No. should be greater than 9")
+      // data.message usually contains generic messages like "failed"
+      const errorMessage = res.data?.status || res.data?.message || "Unknown error occurred";
+      
+      // Only show the error if it's not "failed" (which is too generic)
+      const displayMessage = errorMessage === "failed" 
+        ? (res.data?.message || "An error occurred") 
+        : errorMessage;
+      
+      toast.error(`❌ ${displayMessage}`);
+      console.error("CRM Error Response:", res.data);
       return false;
     }
   } catch (error: unknown) {
-    toast.error("🚨 CRM error occurred");
-    console.error("CRM Submit Error:", error);
+    if (axios.isAxiosError(error)) {
+      // Same priority for catch block
+      const errorMsg = error.response?.data?.status || error.response?.data?.message || error.message;
+      toast.error(`🚨 ${errorMsg}`);
+      console.error("CRM Submit Error:", error.response?.data || error.message);
+    } else {
+      toast.error("🚨 An unexpected error occurred");
+      console.error("CRM Submit Error:", error);
+    }
     return false;
   }
 };

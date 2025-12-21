@@ -12,7 +12,8 @@ const Video360 = ({ src, title }: Video360Props) => {
   const sceneRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [showPlayButton, setShowPlayButton] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
     // Ensure A-Frame is properly initialized
@@ -34,20 +35,16 @@ const Video360 = ({ src, title }: Video360Props) => {
           .then(() => {
             // Autoplay started successfully
             setIsPlaying(true);
-            setShowPlayButton(false);
           })
           .catch(() => {
             // Autoplay was prevented (mobile browsers)
+            // Video will start on first user interaction with the scene
             setIsPlaying(false);
-            setShowPlayButton(true);
           });
       }
 
       // Listen for play/pause events
-      const handlePlay = () => {
-        setIsPlaying(true);
-        setShowPlayButton(false);
-      };
+      const handlePlay = () => setIsPlaying(true);
       const handlePause = () => setIsPlaying(false);
 
       video.addEventListener('play', handlePlay);
@@ -58,22 +55,48 @@ const Video360 = ({ src, title }: Video360Props) => {
         video.removeEventListener('pause', handlePause);
       };
     }
+
+    // Listen for fullscreen changes
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
   }, [title]);
 
-  const handlePlayClick = () => {
+  const handleSceneClick = () => {
     const video = videoRef.current;
-    if (video) {
-      video.play().then(() => {
-        setIsPlaying(true);
-        setShowPlayButton(false);
-      }).catch((error) => {
+    if (video && !hasInteracted) {
+      setHasInteracted(true);
+      video.play().catch((error) => {
         console.error('Error playing video:', error);
       });
     }
   };
 
+  const toggleFullscreen = () => {
+    const container = sceneRef.current;
+    if (!container) return;
+
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().catch((err) => {
+        console.error('Error attempting to enable fullscreen:', err);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  };
+
   return (
-    <div ref={sceneRef} className="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg">
+    <div
+      ref={sceneRef}
+      className="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg"
+      onClick={handleSceneClick}
+    >
       {/* @ts-ignore */}
       <a-scene
         embedded
@@ -102,7 +125,7 @@ const Video360 = ({ src, title }: Video360Props) => {
           rotation="0 -130 0"
         />
         {/* @ts-ignore */}
-        <a-camera>
+        <a-camera look-controls="magicWindowTrackingEnabled: false">
           {/* @ts-ignore */}
           <a-cursor
             color="#E74238"
@@ -114,22 +137,23 @@ const Video360 = ({ src, title }: Video360Props) => {
         {/* @ts-ignore */}
       </a-scene>
 
-      {/* Play button overlay for mobile */}
-      {showPlayButton && (
-        <div
-          className="absolute inset-0 flex items-center justify-center bg-black/50 cursor-pointer z-10"
-          onClick={handlePlayClick}
+      {/* Fullscreen button */}
+      {isPlaying && (
+        <button
+          onClick={toggleFullscreen}
+          className="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white p-3 rounded-lg transition-all z-20"
+          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
         >
-          <div className="bg-white/90 rounded-full p-6 hover:bg-white transition-all transform hover:scale-110">
-            <svg
-              className="w-16 h-16 text-[#E74238]"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path d="M8 5v14l11-7z" />
+          {isFullscreen ? (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
-          </div>
-        </div>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+          )}
+        </button>
       )}
 
       {/* Title overlay */}
