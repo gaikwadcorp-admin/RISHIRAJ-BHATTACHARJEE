@@ -8,29 +8,19 @@ import {
 import { tabConfig } from "@/components/unico/data";
 import React, { Suspense, useState } from "react";
 import { DownloadFormDialog } from "@/components/DownloadFormDialog";
-import { useNavigate } from "react-router-dom";
 import { handleSubmitWithCRM } from "@/lib/submitToCRM";
-import { LoadingOverlay } from "@/components/LoadingOverlay";
 
 const Carousel = React.lazy(() => import("@/components/unico/Carousel"));
 const TabContent = React.lazy(() => import("@/components/unico/TabContent"));
 
 const Plans = () => {
   const [showPlans, setShowPlans] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
   const handleSubmitWithRedirect = (
     formData: { name: string; mobile: string; email: string },
     fileType: "brochure" | "siteplan"
   ) => {
-    setLoading(true);
     handleSubmitWithCRM(formData, fileType);
-
-    // Wait 3 seconds for GTM to fire before navigating
-    setTimeout(() => {
-      navigate("/thankyou");
-    }, 3000);
   };
 
   const handleSubmitWithoutRedirect = (formData: {
@@ -167,8 +157,6 @@ const Plans = () => {
         </div>
       </div>
 
-      {/* Loading Overlay */}
-      {loading && <LoadingOverlay message="Please wait..." />}
     </>
   );
 };

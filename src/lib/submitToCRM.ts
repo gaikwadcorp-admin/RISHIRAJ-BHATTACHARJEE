@@ -99,7 +99,7 @@ export const submitToCRM = async (
 export const handleSubmitWithCRM = async (
   formData: { name: string; mobile: string; email: string },
   fileType: "brochure" | "siteplan"
-) => {
+): Promise<boolean> => {
   const success = await submitToCRM({
     name: formData.name,
     mobile: formData.mobile,
@@ -110,6 +110,12 @@ export const handleSubmitWithCRM = async (
   if (success) {
     // Store file type for Thankyou page
     localStorage.setItem("downloadFile", fileType);
-    // Navigation is now handled by the calling component with a delay for GTM
+    
+    // Wait 3 seconds for GTM to fire before navigating to HTML page
+    setTimeout(() => {
+      window.location.href = "/thankyou.html";
+    }, 3000);
   }
+  
+  return success;
 };

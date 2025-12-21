@@ -1,36 +1,18 @@
 import { ContainerTextFlip } from "@/components/ui/container-text-flip";
 import { flats } from "@/components/unico/data";
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React from "react";
 import { DownloadFormDialog } from "@/components/DownloadFormDialog";
 import { handleSubmitWithCRM } from "@/lib/submitToCRM";
 import Video3DCard from "./components/Video3DCard";
-import { LoadingOverlay } from "@/components/LoadingOverlay";
 
 const Flats = React.lazy(() => import("@/components/unico/Flats"));
 
 const Description = () => {
-  const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
-
-  const handleSubmit = async (
+  const handleSubmit = (
     formData: { name: string; mobile: string; email: string },
     fileType: "brochure" | "siteplan"
   ) => {
-    setLoading(true);
-
-    try {
-      await handleSubmitWithCRM(formData, fileType);
-
-      // Wait 3 seconds for GTM to fire before navigating
-      setTimeout(() => {
-        setLoading(false);
-        navigate("/thankyou");
-      }, 3000);
-    } catch (error) {
-      console.error("Submit error:", error);
-      setLoading(false);
-    }
+    handleSubmitWithCRM(formData, fileType);
   };
 
   const checkboxLabel = (
@@ -270,8 +252,6 @@ const Description = () => {
         </div>
       </div>
 
-      {/* Loading Overlay */}
-      {loading && <LoadingOverlay message="Please wait..." />}
     </div>
   );
 };
